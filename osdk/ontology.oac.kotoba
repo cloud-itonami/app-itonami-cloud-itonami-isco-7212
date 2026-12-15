@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7212
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.weldinggovernanceisco7212.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7212")
+  (:iri-base "https://itonami.cloud/ns/welding-governance-isco-7212#")
+
+  (class :welding-governance-isco-7212/WeldJoint
+    (:extends [:kotoba/Resource])
+    (:implements [:welding-governance-isco-7212/DomainGovernedArtifact])
+    (:primary-key :welding-governance-isco-7212/jointId)
+    (:required [:welding-governance-isco-7212/jointId :welding-governance-isco-7212/jointType :welding-governance-isco-7212/defectLengthCeilingMm :welding-governance-isco-7212/alignmentOffsetCeilingMm :welding-governance-isco-7212/materialGrade :welding-governance-isco-7212/registeredAt])
+    (:invariant "The measured weld defect length must not exceed the joint's registered acceptance ceiling.")
+    (:meaning "Hard invariant enforcement"))
+
+  (class :welding-governance-isco-7212/ArcWeldOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:welding-governance-isco-7212/DomainGovernedArtifact])
+    (:primary-key :welding-governance-isco-7212/operationId)
+    (:required [:welding-governance-isco-7212/operationId :welding-governance-isco-7212/weldMethod :welding-governance-isco-7212/measuredDefectLengthMm :welding-governance-isco-7212/measuredAlignmentOffsetMm :welding-governance-isco-7212/confidenceScore :welding-governance-isco-7212/startedAt :welding-governance-isco-7212/completedAt :welding-governance-isco-7212/jointId])
+    (:invariant "The measured joint-alignment offset must not exceed the joint's registered ceiling.")
+    (:meaning "Hard invariant enforcement"))
+
+  (class :welding-governance-isco-7212/FlammableProximityEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:welding-governance-isco-7212/DomainGovernedArtifact])
+    (:primary-key :welding-governance-isco-7212/eventId)
+    (:required [:welding-governance-isco-7212/eventId :welding-governance-isco-7212/hazardLevel :welding-governance-isco-7212/distanceMm :welding-governance-isco-7212/detectedAt :welding-governance-isco-7212/requiresHumanSignoff :welding-governance-isco-7212/jointId])
+    (:invariant "approve-arc-welding-operation and approve-flammable-proximity always escalate to human sign-off regardless of confidence.")
+    (:meaning "Trust control"))
+
+  (class :welding-governance-isco-7212/WeldingAdvisor
+    (:extends [:kotoba/Resource])
+    (:implements [:welding-governance-isco-7212/DomainGovernedArtifact])
+    (:primary-key :welding-governance-isco-7212/advisorId)
+    (:required [:welding-governance-isco-7212/advisorId :welding-governance-isco-7212/modelVersion :welding-governance-isco-7212/recommendation :welding-governance-isco-7212/lastRunAt :welding-governance-isco-7212/operationId])
+    (:invariant "The WeldingGovernor never dispatches hardware; it only gates what the weld-prep/inspection robot may execute.")
+    (:meaning "Safety boundary"))
+
+  (class :welding-governance-isco-7212/WeldingGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:welding-governance-isco-7212/DomainGovernedArtifact])
+    (:primary-key :welding-governance-isco-7212/governorId)
+    (:required [:welding-governance-isco-7212/governorId :welding-governance-isco-7212/currentDecision :welding-governance-isco-7212/invariantsEnforced :welding-governance-isco-7212/lastDecisionAt :welding-governance-isco-7212/operationId])
+    (:invariant "All audit ledger entries are append-only and immutable once recorded.")
+    (:meaning "Traceability"))
+
+  (class :welding-governance-isco-7212/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:welding-governance-isco-7212/DomainGovernedArtifact])
+    (:primary-key :welding-governance-isco-7212/entryId)
+    (:required [:welding-governance-isco-7212/entryId :welding-governance-isco-7212/actionType :welding-governance-isco-7212/actorId :welding-governance-isco-7212/recordedAt :welding-governance-isco-7212/immutable :welding-governance-isco-7212/governorId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable record in the audit ledger capturing governance decisions, approvals, and state transitions."))
+
+  (relation :welding-governance-isco-7212/jointHasOperation
+    (:from :welding-governance-isco-7212/WeldJoint)
+    (:to :welding-governance-isco-7212/ArcWeldOperation)
+    (:foreign-key :welding-governance-isco-7212/jointId))
+
+  (relation :welding-governance-isco-7212/operationAdvisedBy
+    (:from :welding-governance-isco-7212/ArcWeldOperation)
+    (:to :welding-governance-isco-7212/WeldingAdvisor)
+    (:foreign-key :welding-governance-isco-7212/operationId))
+
+  (relation :welding-governance-isco-7212/operationGovernedBy
+    (:from :welding-governance-isco-7212/ArcWeldOperation)
+    (:to :welding-governance-isco-7212/WeldingGovernor)
+    (:foreign-key :welding-governance-isco-7212/operationId))
+
+  (relation :welding-governance-isco-7212/governorRecordsEntry
+    (:from :welding-governance-isco-7212/WeldingGovernor)
+    (:to :welding-governance-isco-7212/AuditLedgerEntry)
+    (:foreign-key :welding-governance-isco-7212/governorId))
+
+  (relation :welding-governance-isco-7212/jointHasProximityEvent
+    (:from :welding-governance-isco-7212/WeldJoint)
+    (:to :welding-governance-isco-7212/FlammableProximityEvent)
+    (:foreign-key :welding-governance-isco-7212/jointId))
+
+  (action :welding-governance-isco-7212/approve-arc-welding-operation
+    (:target :welding-governance-isco-7212/ArcWeldOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a welding operation after verifying defect-length and alignment-offset invariants; always escalates to human sign-off."))
+
+  (action :welding-governance-isco-7212/approve-flammable-proximity
+    (:target :welding-governance-isco-7212/FlammableProximityEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve or dismiss a flammable proximity event; always requires human sign-off regardless of confidence."))
+
+  (action :welding-governance-isco-7212/register-weld-joint
+    (:target :welding-governance-isco-7212/WeldJoint)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new weld joint with its acceptance ceilings for defect length and alignment offset."))
+
+  (action :welding-governance-isco-7212/run-welding-advisor
+    (:target :welding-governance-isco-7212/WeldingAdvisor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute the advisor node to evaluate a welding operation and produce a recommendation."))
+
+  (action :welding-governance-isco-7212/commit-governance-decision
+    (:target :welding-governance-isco-7212/WeldingGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Commit the governor's decision to proceed with a welding operation after all invariants pass."))
+
+  (action :welding-governance-isco-7212/hold-governance-decision
+    (:target :welding-governance-isco-7212/WeldingGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Hold a welding operation pending further inspection or human review when invariants are borderline."))
+
+)
