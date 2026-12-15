@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-721-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco7212",
+  "ontologySha256": "0a9182d374025b20f7673a1a632ac07058ce1aef54260a1a4711c14c52711ac6",
+  "ontologyMetadataSha256": "a7b7be9e3cb3a7368a17542d1f5a72c40d4e11c1de21fffaf0a2bc4779566544",
+  "sdkTreeSha256": "11fc081c09def0fa976a00880e8e1044daa7b3c20e5b39b29c88df9efd9d9e0d",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "5479bfeb1b8ac019946628c2da09688b6c17f660c73753641763e39d01de9350"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "c3d04c84cac109c36620eb4dd030640065408c66dbe22a66da5b514c23501e07"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "07c4ddc462a05a881bdf5e74368916d9d5d761a23f6c45dbc25fc5158f69bf6e"
+    },
+    {
+      "path": "sdk/ontology/actions/approveArcWeldingOperation.ts",
+      "sha256": "77a99d67ea9714d33ff1c4b46c93141034d352fc9434f36bc7db4099c71f4a39"
+    },
+    {
+      "path": "sdk/ontology/actions/approveFlammableProximity.ts",
+      "sha256": "c7bc7ee2423bead763c17bc6e0cff06dd0d66f761e49c958628323cd7e992173"
+    },
+    {
+      "path": "sdk/ontology/actions/commitGovernanceDecision.ts",
+      "sha256": "a4fa1ab3e45c07fc885a88223174b5e952aaf296cd20181469fda626801351c3"
+    },
+    {
+      "path": "sdk/ontology/actions/holdGovernanceDecision.ts",
+      "sha256": "0dba7affcb5a0130eb5d64b7fe2ae74737d04c606d639220a6f7e11c20f56839"
+    },
+    {
+      "path": "sdk/ontology/actions/registerWeldJoint.ts",
+      "sha256": "90593d1690539a423e17001c2ab2ffea0647d91911154c43e8ef4fc10b79439c"
+    },
+    {
+      "path": "sdk/ontology/actions/runWeldingAdvisor.ts",
+      "sha256": "0405b2719564c355a82c7a295996a064961bdcadf31782b1e3f968a37983c3ba"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b5a538374ca56cc24593379995536885eaaebb14b124aea7fb193e75de03e6ec"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "5370845167fb455ea1bebb93c47861614d1c7d98bd4e78e8a6480e9cd12be361"
+    },
+    {
+      "path": "sdk/ontology/objects/ArcWeldOperation.ts",
+      "sha256": "30e74acc840303b2aa9487fd1ba33542ad1f36621db61b0829ca35de6eb16618"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "bc12bcc8bbf0477830c9f89f9b5710f3fcf8767d310fcc9ebcf8506433a08008"
+    },
+    {
+      "path": "sdk/ontology/objects/FlammableProximityEvent.ts",
+      "sha256": "37f958ee29b07be1142bbf2a93c0aff581a9be58e71b72a82725060ea9237320"
+    },
+    {
+      "path": "sdk/ontology/objects/WeldJoint.ts",
+      "sha256": "8d9c2872c9e1392c1cc11c313f38bd27eff35c4622a2259d1a484c1fa35774ff"
+    },
+    {
+      "path": "sdk/ontology/objects/WeldingAdvisor.ts",
+      "sha256": "78934f82cc24c6e8ac49c159e85c427d456a92264ecc161923a37c6d0414a3ab"
+    },
+    {
+      "path": "sdk/ontology/objects/WeldingGovernor.ts",
+      "sha256": "a3f08b6f0c0ef7a2bf2316448c88df87c1996c01e79608349167850285654f35"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
