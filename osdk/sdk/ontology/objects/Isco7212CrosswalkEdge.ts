@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ArcWeldOperation } from './ArcWeldOperation.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isco7212ConceptNode } from './Isco7212ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WeldingGovernor {
+export namespace Isco7212CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'currentDecision'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'invariantsEnforced'
-    | 'lastDecisionAt'
-    | 'operationId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly ledgerEntries: AuditLedgerEntry.ObjectSet;
-    readonly operation: $SingleLinkAccessor<ArcWeldOperation>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7212ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +58,9 @@ export namespace WeldingGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentDecision'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly currentDecision: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,27 +82,33 @@ export namespace WeldingGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InvariantsEnforced'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly invariantsEnforced: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastDecisionAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastDecisionAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly operationId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -105,35 +124,35 @@ export namespace WeldingGovernor {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WeldingGovernor, WeldingGovernor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7212CrosswalkEdge, Isco7212CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WeldingGovernor.Props = keyof WeldingGovernor.Props,
-  > = $Osdk.Instance<WeldingGovernor, OPTIONS, K>;
+    K extends keyof Isco7212CrosswalkEdge.Props = keyof Isco7212CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7212CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WeldingGovernor.Props = keyof WeldingGovernor.Props,
+    K extends keyof Isco7212CrosswalkEdge.Props = keyof Isco7212CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WeldingGovernor extends $ObjectTypeDefinition {
+export interface Isco7212CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WeldingGovernor';
-  primaryKeyApiName: 'governorId';
+  apiName: 'Isco7212CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WeldingGovernor.ObjectSet;
-    props: WeldingGovernor.Props;
-    linksType: WeldingGovernor.Links;
-    strictProps: WeldingGovernor.StrictProps;
-    requiredProps: 'governorId';
-    apiName: 'WeldingGovernor';
-    description: 'The governance node that gates welding operations, enforcing hard invariants and routing to human approval when required.';
-    displayName: 'Welding Governor';
+    objectSet: Isco7212CrosswalkEdge.ObjectSet;
+    props: Isco7212CrosswalkEdge.Props;
+    linksType: Isco7212CrosswalkEdge.Links;
+    strictProps: Isco7212CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7212CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7212 concepts to external registries.';
+    displayName: 'ISCO-7212 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,19 +160,30 @@ export interface WeldingGovernor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ledgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      operation: $ObjectMetadata.Link<ArcWeldOperation, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco7212ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'governorId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,9 +193,9 @@ export interface WeldingGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrentDecision'
+       *   display name: 'CrosswalkEdgeId'
        */
-      currentDecision: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,27 +217,33 @@ export interface WeldingGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'MappingRelation'
        */
-      governorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InvariantsEnforced'
+       *   display name: 'OntologyVerificationState'
        */
-      invariantsEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastDecisionAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastDecisionAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'TargetConceptCode'
        */
-      operationId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,21 +257,21 @@ export interface WeldingGovernor extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.WeldingGovernor';
+    rid: 'ri.Isco7212CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'governorId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WeldingGovernor = {
+export const Isco7212CrosswalkEdge = {
   type: 'object',
-  apiName: 'WeldingGovernor',
+  apiName: 'Isco7212CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'governorId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WeldingGovernor',
+    rid: 'ri.Isco7212CrosswalkEdge',
   },
-} satisfies WeldingGovernor & { internalDoNotUseMetadata: { rid: string } } as WeldingGovernor;
+} satisfies Isco7212CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7212CrosswalkEdge;

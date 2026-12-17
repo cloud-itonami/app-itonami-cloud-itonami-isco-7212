@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WeldJoint } from './WeldJoint.js';
-import type { WeldingAdvisor } from './WeldingAdvisor.js';
-import type { WeldingGovernor } from './WeldingGovernor.js';
+import type { Isco7212ConceptNode } from './Isco7212ConceptNode.js';
+import type { Isco7212Receipt } from './Isco7212Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,42 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ArcWeldOperation {
+export namespace Isco7212SchemeEntry {
   export type PropertyKeys =
-    | 'completedAt'
-    | 'confidenceScore'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jointId'
-    | 'measuredAlignmentOffsetMm'
-    | 'measuredDefectLengthMm'
-    | 'operationId'
-    | 'startedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'weldMethod';
+    | 'validationDigest';
 
   export interface Links {
-    readonly advisors: WeldingAdvisor.ObjectSet;
-    readonly governors: WeldingGovernor.ObjectSet;
-    readonly joint: $SingleLinkAccessor<WeldJoint>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isco7212ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isco7212Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,33 +88,33 @@ export namespace ArcWeldOperation {
     /**
      *   property status: active
      *
-     *   display name: 'JointId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jointId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredAlignmentOffsetMm'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly measuredAlignmentOffsetMm: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredDefectLengthMm'
+     *   display name: 'RevisionLabel'
      */
-    readonly measuredDefectLengthMm: $PropType['double'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'SchemeCode'
      */
-    readonly operationId: $PropType['string'];
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'SchemeEntryId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -119,44 +127,38 @@ export namespace ArcWeldOperation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WeldMethod'
-     */
-    readonly weldMethod: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ArcWeldOperation, ArcWeldOperation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7212SchemeEntry, Isco7212SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ArcWeldOperation.Props = keyof ArcWeldOperation.Props,
-  > = $Osdk.Instance<ArcWeldOperation, OPTIONS, K>;
+    K extends keyof Isco7212SchemeEntry.Props = keyof Isco7212SchemeEntry.Props,
+  > = $Osdk.Instance<Isco7212SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ArcWeldOperation.Props = keyof ArcWeldOperation.Props,
+    K extends keyof Isco7212SchemeEntry.Props = keyof Isco7212SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ArcWeldOperation extends $ObjectTypeDefinition {
+export interface Isco7212SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ArcWeldOperation';
-  primaryKeyApiName: 'operationId';
+  apiName: 'Isco7212SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ArcWeldOperation.ObjectSet;
-    props: ArcWeldOperation.Props;
-    linksType: ArcWeldOperation.Links;
-    strictProps: ArcWeldOperation.StrictProps;
-    requiredProps: 'operationId';
-    apiName: 'ArcWeldOperation';
-    description: 'A planned or executed arc-welding operation tied to a specific joint and governed by the WeldingGovernor.';
-    displayName: 'Arc Weld Operation';
+    objectSet: Isco7212SchemeEntry.ObjectSet;
+    props: Isco7212SchemeEntry.Props;
+    linksType: Isco7212SchemeEntry.Links;
+    strictProps: Isco7212SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isco7212SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-7212).';
+    displayName: 'ISCO-7212 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -164,32 +166,39 @@ export interface ArcWeldOperation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      advisors: $ObjectMetadata.Link<WeldingAdvisor, true>;
-      governors: $ObjectMetadata.Link<WeldingGovernor, true>;
-      joint: $ObjectMetadata.Link<WeldJoint, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isco7212ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isco7212Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operationId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalParentScheme'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,33 +226,33 @@ export interface ArcWeldOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JointId'
+       *   display name: 'OntologyVerificationState'
        */
-      jointId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredAlignmentOffsetMm'
+       *   display name: 'RepositoryAnchorId'
        */
-      measuredAlignmentOffsetMm: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredDefectLengthMm'
+       *   display name: 'RevisionLabel'
        */
-      measuredDefectLengthMm: $PropertyDef<'double', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'SchemeCode'
        */
-      operationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'SchemeEntryId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -256,28 +265,22 @@ export interface ArcWeldOperation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WeldMethod'
-       */
-      weldMethod: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ArcWeldOperation';
+    rid: 'ri.Isco7212SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'operationId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ArcWeldOperation = {
+export const Isco7212SchemeEntry = {
   type: 'object',
-  apiName: 'ArcWeldOperation',
+  apiName: 'Isco7212SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operationId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ArcWeldOperation',
+    rid: 'ri.Isco7212SchemeEntry',
   },
-} satisfies ArcWeldOperation & { internalDoNotUseMetadata: { rid: string } } as ArcWeldOperation;
+} satisfies Isco7212SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isco7212SchemeEntry;
